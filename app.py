@@ -12,10 +12,7 @@ st.set_page_config(
 )
 
 st.markdown("""
-    <style>
-    .main-header { font-size: 2.2rem; font-weight: 700; color: #D32F2F; margin-bottom: 0.2rem; }
-    .sub-header { font-size: 1rem; color: #555555; margin-bottom: 1.5rem; }
-    </style>
+    
 """, unsafe_allow_html=True)
 
 @st.cache_data
@@ -55,24 +52,16 @@ def load_uk_hiv_data():
 
 df_annual, df_groups, df_continuum = load_uk_hiv_data()
 
-# --- SIDEBAR ---
+# --- SIDEBAR CONTROLS ---
 st.sidebar.title("🎛️ Data Controls")
-
-uploaded_file = st.sidebar.file_uploader("Upload UKHSA CSV File", type=["csv"])
-if uploaded_file is not None:
-    try:
-        df_annual = pd.read_csv(uploaded_file)
-        st.sidebar.success("Custom CSV Loaded!")
-    except Exception as e:
-        st.sidebar.error(f"Error reading CSV: {e}")
 
 min_year, max_year = int(df_annual["Year"].min()), int(df_annual["Year"].max())
 selected_years = st.sidebar.slider("Historical View Range:", min_value=min_year, max_value=max_year, value=(min_year, max_year))
 selected_metric = st.sidebar.radio("Primary Metric:", ["New Diagnoses", "Rate per 100k", "Late Diagnoses %"])
 
-# --- HEADER ---
-st.markdown('<div class="main-header">HIV/AIDS Trendlines in the UK</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-header">UK Health Security Agency (UKHSA) Surveillance & 2030 Zero-Transmission Forecast</div>', unsafe_allow_html=True)
+# --- HEADER SECTION ---
+st.markdown('HIV/AIDS Trendlines in the UK', unsafe_allow_html=True)
+st.markdown('UK Health Security Agency (UKHSA) Surveillance & 2030 Zero-Transmission Forecast', unsafe_allow_html=True)
 
 latest = df_annual.iloc[-1]
 prev = df_annual.iloc[-2]
@@ -85,7 +74,7 @@ col3.metric("Late Diagnosis Rate", f"{latest['Late Diagnoses %']}%")
 
 st.markdown("---")
 
-# --- TABS ---
+# --- TABS SECTION ---
 tab1, tab2, tab3, tab4 = st.tabs(["📉 Trendlines", "🔮 2030 Target Forecast", "👥 Demographics", "🎯 UNAIDS Targets"])
 
 df_annual_filtered = df_annual[(df_annual["Year"] >= selected_years[0]) & (df_annual["Year"] <= selected_years[1])]
